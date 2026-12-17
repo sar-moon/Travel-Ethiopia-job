@@ -1,0 +1,6 @@
+{
+  "name": "Ministry of Ethiopian Tourism — Employment Portal Sign Up",
+  "description": "Frontend sign-up portal for Ethiopian tourism professionals, licensed tour guides, hospitality staff, and verified tourism employers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

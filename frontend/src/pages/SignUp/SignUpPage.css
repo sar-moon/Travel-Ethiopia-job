@@ -1,0 +1,229 @@
+/* Ministry of Ethiopian Tourism — Employment Portal Sign Up Stylesheet
+   Inspired by clean Ethiopian job-portal minimalism with tourism & heritage warmth */
+
+:root {
+  --mot-canvas: #ffffff;
+  --mot-canvas-subtle: #f8fafc;
+  --mot-surface: #ffffff;
+  --mot-border: #e2e8f0;
+  --mot-border-strong: #cbd5e1;
+  --mot-ink: #0f172a;
+  --mot-ink-muted: #475569;
+  --mot-teal: #00897b;
+  --mot-teal-dark: #00695c;
+  --mot-teal-soft: #f0fdfa;
+  --mot-teal-border: #99f6e4;
+  --mot-bronze: #b45309;
+  --mot-bronze-soft: #fffbeb;
+  --mot-crimson: #b91c1c;
+  --mot-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --mot-font-body: "DM Sans", system-ui, sans-serif;
+}
+
+.mot-signup-page {
+  min-height: 100vh;
+  background-color: var(--mot-canvas);
+  color: var(--mot-ink);
+  font-family: var(--mot-font-body);
+  display: flex;
+  flex-direction: column;
+}
+
+.mot-display {
+  font-family: var(--mot-font-display);
+}
+
+.mot-gateway-title {
+  text-shadow: 0 2px 18px rgba(15, 23, 42, 0.58), 0 1px 3px rgba(15, 23, 42, 0.45);
+}
+
+/* Header */
+.mot-header {
+  border-bottom: 1px solid var(--mot-border);
+  background-color: rgba(255, 255, 255, 0.96);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.mot-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.mot-nav-link {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--mot-ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mot-nav-link:hover,
+.mot-nav-link[data-active="true"] {
+  color: var(--mot-teal);
+  border-bottom-color: var(--mot-teal);
+}
+
+/* Buttons */
+.mot-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--mot-teal);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mot-btn-primary:hover:not(:disabled) {
+  background-color: var(--mot-teal-dark);
+}
+
+.mot-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.mot-btn-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.5rem 1.125rem;
+  border-radius: 0.5rem;
+  background-color: var(--mot-teal);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mot-btn-header:hover {
+  background-color: var(--mot-teal-dark);
+}
+
+/* Form Controls */
+.mot-form-card {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 0.875rem;
+  box-shadow: 0 20px 40px -20px rgba(15, 23, 42, 0.35);
+}
+
+.mot-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mot-ink);
+  margin-bottom: 0.375rem;
+}
+
+.mot-input,
+.mot-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.5625rem 0.8125rem;
+  background-color: #ffffff;
+  color: var(--mot-ink);
+  border: 1px solid var(--mot-border-strong);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.mot-input:focus-visible,
+.mot-select:focus-visible,
+.mot-btn-primary:focus-visible,
+.mot-btn-header:focus-visible,
+.mot-nav-link:focus-visible,
+.mot-tab-btn:focus-visible {
+  outline: 2px solid var(--mot-teal);
+  outline-offset: 2px;
+}
+
+.mot-input[aria-invalid="true"],
+.mot-select[aria-invalid="true"] {
+  border-color: var(--mot-crimson);
+}
+
+.mot-error {
+  margin-top: 0.3125rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mot-crimson);
+}
+
+/* Segmented Role Switch */
+.mot-role-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: #f1f5f9;
+  border-radius: 0.625rem;
+  border: 1px solid var(--mot-border);
+}
+
+.mot-tab-btn {
+  padding: 0.5625rem 0.75rem;
+  border-radius: 0.4375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mot-ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.mot-tab-btn[data-active="true"] {
+  background-color: #ffffff;
+  color: var(--mot-teal-dark);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Subtle Ethiopian geometric horizon divider */
+.mot-heritage-band {
+  background-image: linear-gradient(
+      to right,
+      rgba(0, 137, 123, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(0, 137, 123, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
